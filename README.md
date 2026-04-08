@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Productivity Calendar Planner
 
-## Getting Started
+A modern, fast, and feature-rich calendar application designed specifically as a student productivity planner. Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## ✨ Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Advanced Date Selection**: Support for both multi-day range selections and single-day tasks. Smart clicking automatically determines start/end dates and handles seamless cross-month planning.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Strict Scheduling Constraints**:
+  - **Past-Date Blocking**: You cannot create or edit tasks in the past (historical assignments are strictly read-only).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+  - **Overlap Prevention**: Intelligent mapping logic ensures two assignments cannot share the same date. Overlapping selections will gracefully fallback to opening the existing, previously occupied task.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Dynamic UX/UI**:
+  - Month-specific high-quality Unsplash Hero image banners.
+  - Daily/Monthly deterministic motivational quotes.
+  - Refined micro-interactions: Smooth fade transitions when navigating between months, and beautiful `hover`/`active` CSS scale transforms rendering a premium tactile feel.
+  - 42-cell locked grid rendering ensures no vertical layout jumps between small and large months.
 
-## Learn More
+- **Zero Backend Required (Local Persistence)**:
+  - All data is firmly persisted to your browser's native `localStorage` utilizing highly-optimized $O(1)$ set mapping to render note indicators across the calendar instantaneously.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Technology Choices
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js (React 18)**: We opted for the Next.js App Router layout for robust, structural components and an easily expandable architectural foundation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Tailwind CSS**: Kept our styling strictly scoped through utility classes, allowing us to generate micro-interactions (`hover:scale`, `transition-all`, etc.) with virtually zero CSS overhead or third-party animation libraries (like Framer Motion).
 
-## Deploy on Vercel
+- **date-fns**: Used exclusively for lightweight, native date manipulation algorithms avoiding heavy dependencies like Moment.js.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 How to Run Locally
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository** (if not already local) and navigate into the project directory:
+   ```bash
+   cd calendar-app
+   ```
+
+2. **Install dependencies**:
+   Make sure you have Node installed (preferably `v18.x` or higher). Run:
+   ```bash
+   npm install
+   ```
+
+3. **Start the Development Server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open the Application**:
+   Open your browser and navigate to [http://localhost:3000](http://localhost:3000) to view the fully interactive calendar.
+
+## 📝 Usage Guide
+- **Create a multi-day task**: Click a start date, then click an end date. Type your task in the notes panel on the left (or bottom, on mobile).
+
+- **Create a single-day task**: Double-click any single date to select it exclusively.
+
+- **Navigate months**: Use the `<` and `>` chevron arrows on top of the numbered grid to seamlessly plan ahead.
